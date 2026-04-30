@@ -999,6 +999,11 @@ export function options(input: {
     }
   }
 
+  // Provider config (opencode.json provider.options); used by applyCaching for Bedrock cachePoint.ttl
+  if (input.model.api.npm === "@ai-sdk/amazon-bedrock" && input.providerOptions?.cache_point_ttl) {
+    result.cache_point_ttl = input.providerOptions.cache_point_ttl
+  }
+
   return result
 }
 
